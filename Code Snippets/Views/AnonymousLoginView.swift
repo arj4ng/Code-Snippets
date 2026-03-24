@@ -19,9 +19,9 @@ import SwiftUI
 // MARK: ║ AnonymousLoginView.swift ║
 // MARK: ╚══════════════════════════╝
 
-// MARK: ╔═══[ TASK 2.2 | #470 – Anonymen Login integrieren ]════╗
-// MARK: ║       Login UI mit Button und Statusanzeige           ║
-// MARK: ╚═══════════════════════════════════════════════════════╝
+// MARK: ╔═══[ TASK 2.2 | #470 – Anonymen Login integrieren ]═══╗
+// MARK: ║       Login UI mit Button und Statusanzeige          ║
+// MARK: ╚══════════════════════════════════════════════════════╝
 
 struct AnonymousLoginView: View {
     // Bindet die Auth Logik an die View Lebenszeit
