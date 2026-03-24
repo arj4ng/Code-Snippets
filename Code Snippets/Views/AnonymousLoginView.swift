@@ -33,6 +33,7 @@ struct AnonymousLoginView: View {
     // MARK: ╚══════════════════════════════════════════════════════╝
     
     var body: some View {
+        // Gruppiert Titel Status und Login Button
         VStack(spacing: 16) {
             // Titelbereich der Login Ansicht
             Text("Tickets App")

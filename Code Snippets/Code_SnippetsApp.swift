@@ -14,7 +14,7 @@
 */
 
 import SwiftUI
-import Firebase
+import FirebaseCore
 import FirebaseCrashlytics
 
 // MARK: ╔══ [ Code Snippets ] ═════╗
@@ -54,11 +54,17 @@ struct Code_SnippetsApp: App {
     
     var body: some Scene {
         WindowGroup {
-            // Zeigt je nach Login Status die passende Start View
-            if userViewModel.isLoggedIn {
-                HomeView(userViewModel: userViewModel)
-            } else {
-                AnonymousLoginView(userViewModel: userViewModel)
+            Group {
+                // Zeigt je nach Login Status die passende Start View
+                if userViewModel.isLoggedIn {
+                    HomeView(userViewModel: userViewModel)
+                } else {
+                    LoginView(userViewModel: userViewModel)
+                }
+            }
+            .onAppear {
+                // Prüft Session erst nach Firebase Initialisierung im App Start
+                userViewModel.checkForExistingUser()
             }
         }
     }

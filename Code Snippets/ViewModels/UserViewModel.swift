@@ -14,7 +14,7 @@
 */
 
 import Foundation
-import Firebase
+import FirebaseCore
 import FirebaseAuth
 
 // MARK: ╔══ [ Code Snippets ] ═════════╗
@@ -30,8 +30,8 @@ final class UserViewModel: ObservableObject {
     // MARK: ╚═══════════════════════════════════════════════════╝
     
     init() {
-        // Prüft direkt beim Erstellen, ob ein User vorhanden ist
-        checkForExistingUser()
+        // Startet ohne direkten Firebase Auth Zugriff
+        user = nil
     }
 
     var isLoggedIn: Bool {
@@ -44,6 +44,8 @@ final class UserViewModel: ObservableObject {
     // MARK: ╚═══════════════════════════════════════════════════╝
     
     func checkForExistingUser() {
+        // Stoppt, falls Firebase noch nicht initialisiert wurde
+        guard FirebaseApp.app() != nil else { return }
         // Stoppt sofort, wenn keine Firebase Session vorhanden ist
         guard let currentUser = Auth.auth().currentUser else { return }
         // Übernimmt den bereits angemeldeten User in den State

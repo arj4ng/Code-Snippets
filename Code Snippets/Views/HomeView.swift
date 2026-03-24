@@ -37,6 +37,7 @@ struct HomeView: View {
     // MARK: ╚═══════════════════════════════════════════════════════════════╝
     
     var body: some View {
+        // Gruppiert Begrüßung und Logout Aktion
         VStack(spacing: 16) {
             // Inhalt nach erfolgreicher Anmeldung
             Text("Willkommen in der App")
@@ -48,6 +49,7 @@ struct HomeView: View {
             }
             .buttonStyle(.borderedProminent)
         }
+        // Setzt Abstand zum Rand für die komplette Home UI
         .padding()
     }
 }
