@@ -28,9 +28,15 @@ import FirebaseCrashlytics
 // MARK: ╔═══[ TASK 1.6 | #467 – Crashlytics integrieren ]════╗
 // MARK: ║              Crashlytics aktivieren                ║
 // MARK: ╚════════════════════════════════════════════════════╝
+// MARK: ╔═══[ TASK 2.3 | #471 – App Start konfigurieren ]════════════╗
+// MARK: ║ User Status beim Start prüfen und passende Start View zeigen ║
+// MARK: ╚══════════════════════════════════════════════════════════════╝
 
 @main
 struct Code_SnippetsApp: App {
+    // Hält den globalen Auth Status für den App Start
+    @StateObject private var userViewModel = UserViewModel()
+
     init() {
         // Reduziert Firebase Log Ausgaben in der Konsole
         FirebaseConfiguration.shared.setLoggerLevel(.min)
@@ -42,8 +48,12 @@ struct Code_SnippetsApp: App {
 
     var body: some Scene {
         WindowGroup {
-            // Startet die App im Login Screen
-            AnonymousLoginView()
+            // Zeigt je nach Login Status die passende Start View
+            if userViewModel.isLoggedIn {
+                HomeView()
+            } else {
+                AnonymousLoginView(userViewModel: userViewModel)
+            }
         }
     }
 }

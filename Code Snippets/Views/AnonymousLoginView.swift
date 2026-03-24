@@ -22,10 +22,13 @@ import SwiftUI
 // MARK: ╔═══[ TASK 2.2 | #470 – Anonymen Login integrieren ]═══╗
 // MARK: ║       Login UI mit Button und Statusanzeige          ║
 // MARK: ╚══════════════════════════════════════════════════════╝
+// MARK: ╔═══[ TASK 2.3 | #471 – App Start konfigurieren ]════════════╗
+// MARK: ║ UserViewModel vom App Start in die Login View durchreichen  ║
+// MARK: ╚══════════════════════════════════════════════════════════════╝
 
 struct AnonymousLoginView: View {
-    // Bindet die Auth Logik an die View Lebenszeit
-    @StateObject var userViewModel = UserViewModel()
+    // Nutzt das vom App Start übergebene UserViewModel
+    @ObservedObject var userViewModel: UserViewModel
 
     var body: some View {
         VStack(spacing: 16) {
