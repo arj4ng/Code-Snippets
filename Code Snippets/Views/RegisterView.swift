@@ -22,6 +22,8 @@ import SwiftUI
 struct RegisterView: View {
     // Ermöglicht das Zurückgehen zur Login View
     @Environment(\.dismiss) private var dismiss
+    // Nutzt den globalen Auth State aus der App
+    @ObservedObject var userViewModel: UserViewModel
 
     // MARK: ╔═══[ TASK 2.4 | #472 – Login und RegisterView ]════╗
     // MARK: ║  Eingaben für Register UI als lokaler View State  ║
@@ -55,11 +57,24 @@ struct RegisterView: View {
             SecureField("Passwort", text: $password)
                 .textFieldStyle(.roundedBorder)
 
-            // Platzhalter Button für spätere Register Funktion
+            // MARK: ╔═══[ TASK 2.5 | #473 – Login mit E Mail und Passwort ]═════╗
+            // MARK: ║ Registrierung mit E Mail und Passwort aus der Register UI ║
+            // MARK: ╚═══════════════════════════════════════════════════════════╝
+            
+            // Führt die Registrierung über FirebaseAuth aus
             Button("Registrieren") {
-                // Platzhalter für spätere Register Funktion
+                // Startet Registrierung mit den Eingabewerten
+                userViewModel.registerWithEmail(email: email, password: password)
             }
             .buttonStyle(.borderedProminent)
+            
+            // Zeigt eine Fehlermeldung wenn die Registrierung fehlschlägt
+            if let errorMessage = userViewModel.authErrorMessage {
+                Text(errorMessage)
+                    .font(.footnote)
+                    .foregroundStyle(.red)
+                    .multilineTextAlignment(.center)
+            }
 
             // Button für Rückweg zur Login View
             Button("Zurück zum Login") {

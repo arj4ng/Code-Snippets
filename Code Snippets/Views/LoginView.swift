@@ -64,7 +64,8 @@ struct LoginView: View {
 
                 // Platzhalter Button für späteren normalen Login
                 Button("Einloggen") {
-                    // Platzhalter für spätere Login Funktion
+                    // Führt den E Mail Passwort Login aus
+                    userViewModel.signInWithEmail(email: email, password: password)
                 }
                 .buttonStyle(.borderedProminent)
                 
@@ -79,8 +80,20 @@ struct LoginView: View {
                 }
                 .buttonStyle(.bordered)
 
+                // MARK: ╔═══[ TASK 2.5 | #473 – Login mit E Mail und Passwort ]═══════╗
+                // MARK: ║ Auth Fehler aus dem ViewModel direkt in der Login UI zeigen ║
+                // MARK: ╚═════════════════════════════════════════════════════════════╝
+                
+                // Zeigt eine Fehlermeldung wenn der Login fehlschlägt
+                if let errorMessage = userViewModel.authErrorMessage {
+                    Text(errorMessage)
+                        .font(.footnote)
+                        .foregroundStyle(.red)
+                        .multilineTextAlignment(.center)
+                }
+
                 // Wechselt zur Registrierungs Ansicht
-                NavigationLink("Noch kein Konto Registrieren", destination: RegisterView())
+                NavigationLink("Noch kein Konto Registrieren", destination: RegisterView(userViewModel: userViewModel))
                     .font(.footnote)
             }
             // Setzt Abstand zum Rand für die komplette Login UI

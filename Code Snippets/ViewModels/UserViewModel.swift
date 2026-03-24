@@ -24,6 +24,8 @@ import FirebaseAuth
 final class UserViewModel: ObservableObject {
     // Hält den aktuell angemeldeten Firebase User
     @Published var user: FirebaseAuth.User?
+    // Hält die letzte Auth Fehlermeldung für die UI
+    @Published var authErrorMessage: String?
 
     // MARK: ╔═══[ TASK 2.3 | #471 – App Start konfigurieren ]═══╗
     // MARK: ║     Beim Start auf bestehende Session prüfen      ║
@@ -62,13 +64,57 @@ final class UserViewModel: ObservableObject {
             if let error {
                 // Fehlerausgabe für Debugging im Terminal
                 print(error.localizedDescription)
+                // Speichert die Fehlermeldung für die UI
+                self?.authErrorMessage = error.localizedDescription
                 return
             }
 
             // Speichert den eingeloggenen User im ViewModel
             self?.user = authResult?.user
+            // Löscht alte Fehlermeldungen nach erfolgreichem Login
+            self?.authErrorMessage = nil
             // Bestätigung mit UID in der Konsole
             print("Anonymous login successful: \(self?.user?.uid ?? "unknown")")
+        }
+    }
+
+    // MARK: ╔═══[ TASK 2.5 | #473 – Login mit E Mail und Passwort ]═════╗
+    // MARK: ║ Login mit E Mail und Passwort über FirebaseAuth ausführen ║
+    // MARK: ╚═══════════════════════════════════════════════════════════╝
+    
+    func signInWithEmail(email: String, password: String) {
+        // Startet den E Mail Passwort Login
+        Auth.auth().signIn(withEmail: email, password: password) { [weak self] authResult, error in
+            if let error {
+                // Speichert den Auth Fehler für die UI
+                self?.authErrorMessage = error.localizedDescription
+                return
+            }
+            
+            // Speichert den eingeloggenen User im ViewModel
+            self?.user = authResult?.user
+            // Löscht alte Fehlermeldungen nach erfolgreichem Login
+            self?.authErrorMessage = nil
+        }
+    }
+
+    // MARK: ╔═══[ TASK 2.5 | #473 – Login mit E Mail und Passwort ]═════════════╗
+    // MARK: ║ Registrierung mit E Mail und Passwort über FirebaseAuth ausführen ║
+    // MARK: ╚═══════════════════════════════════════════════════════════════════╝
+    
+    func registerWithEmail(email: String, password: String) {
+        // Startet die Registrierung mit E Mail Passwort
+        Auth.auth().createUser(withEmail: email, password: password) { [weak self] authResult, error in
+            if let error {
+                // Speichert den Auth Fehler für die UI
+                self?.authErrorMessage = error.localizedDescription
+                return
+            }
+            
+            // Speichert den neu registrierten User im ViewModel
+            self?.user = authResult?.user
+            // Löscht alte Fehlermeldungen nach erfolgreicher Registrierung
+            self?.authErrorMessage = nil
         }
     }
 
