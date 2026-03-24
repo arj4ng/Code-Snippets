@@ -19,15 +19,35 @@ import SwiftUI
 // MARK: ║     HomeView.swift     ║
 // MARK: ╚════════════════════════╝
 
-// MARK: ╔═══[ TASK 2.3 | #471 – App Start konfigurieren ]════════════╗
-// MARK: ║ Erste reguläre View für bereits angemeldete User anzeigen   ║
-// MARK: ╚══════════════════════════════════════════════════════════════╝
-
 struct HomeView: View {
+    
+    // MARK: ╔═══[ TASK 2.4 | #472 – Logout integrieren ]═════════════╗
+    // MARK: ║ UserViewModel für Logout Action in Home View verwenden ║
+    // MARK: ╚════════════════════════════════════════════════════════╝
+    
+    // Übernimmt den globalen Auth State aus der App
+    @ObservedObject var userViewModel: UserViewModel
+
+    // MARK: ╔═══[ TASK 2.3 | #471 – App Start konfigurieren ]═══════════╗
+    // MARK: ║ Erste reguläre View für bereits angemeldete User anzeigen ║
+    // MARK: ╚═══════════════════════════════════════════════════════════╝
+    
+    // MARK: ╔═══[ TASK 2.4 | #472 – Logout integrieren ]════════════════════╗
+    // MARK: ║ Logout Button anzeigen und signOut aus UserViewModel aufrufen ║
+    // MARK: ╚═══════════════════════════════════════════════════════════════╝
+    
     var body: some View {
-        // Inhalt nach erfolgreicher Anmeldung
-        Text("Willkommen in der App")
-            .font(.title2)
-            .padding()
+        VStack(spacing: 16) {
+            // Inhalt nach erfolgreicher Anmeldung
+            Text("Willkommen in der App")
+                .font(.title2)
+
+            Button("Logout") {
+                // Meldet den User ab und zeigt danach den Login Screen
+                userViewModel.signOut()
+            }
+            .buttonStyle(.borderedProminent)
+        }
+        .padding()
     }
 }

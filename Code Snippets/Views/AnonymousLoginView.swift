@@ -19,17 +19,19 @@ import SwiftUI
 // MARK: ║ AnonymousLoginView.swift ║
 // MARK: ╚══════════════════════════╝
 
-// MARK: ╔═══[ TASK 2.2 | #470 – Anonymen Login integrieren ]═══╗
-// MARK: ║       Login UI mit Button und Statusanzeige          ║
-// MARK: ╚══════════════════════════════════════════════════════╝
-// MARK: ╔═══[ TASK 2.3 | #471 – App Start konfigurieren ]════════════╗
-// MARK: ║ UserViewModel vom App Start in die Login View durchreichen  ║
-// MARK: ╚══════════════════════════════════════════════════════════════╝
-
 struct AnonymousLoginView: View {
+    
+    // MARK: ╔═══[ TASK 2.3 | #471 – App Start konfigurieren ]════════════╗
+    // MARK: ║ UserViewModel vom App Start in die Login View durchreichen ║
+    // MARK: ╚════════════════════════════════════════════════════════════╝
+    
     // Nutzt das vom App Start übergebene UserViewModel
     @ObservedObject var userViewModel: UserViewModel
 
+    // MARK: ╔═══[ TASK 2.2 | #470 – Anonymen Login integrieren ]═══╗
+    // MARK: ║    Login UI mit Button für die anonyme Anmeldung     ║
+    // MARK: ╚══════════════════════════════════════════════════════╝
+    
     var body: some View {
         VStack(spacing: 16) {
             // Titelbereich der Login Ansicht
