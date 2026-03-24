@@ -4,7 +4,7 @@ import SwiftUI
 struct Code_SnippetsApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            Text("Code Snippets")
         }
     }
 }
