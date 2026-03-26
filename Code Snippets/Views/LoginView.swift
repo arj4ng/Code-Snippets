@@ -34,6 +34,7 @@ struct LoginView: View {
 
     // hält die email eingabe
     @State private var email = ""
+    
     // hält die passwort eingabe
     @State private var password = ""
 
@@ -72,6 +73,7 @@ struct LoginView: View {
                 
                 // temporärer button für anonymen app einstieg
                 Button("Anonym anmelden (temporär)") {
+                    
                     // führt den anonymen firebase login aus
                     userViewModel.signInAnonymously()
                 }

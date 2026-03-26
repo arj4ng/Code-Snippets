@@ -20,8 +20,10 @@ import SwiftUI
 // MARK: ╚════════════════════════╝
 
 struct RegisterView: View {
+    
     // ermöglicht das zurückgehen zur login view
     @Environment(\.dismiss) private var dismiss
+    
     // nutzt den globalen auth state aus der app
     @ObservedObject var userViewModel: UserViewModel
 
@@ -31,14 +33,19 @@ struct RegisterView: View {
 
     // hält die email eingabe
     @State private var email = ""
+    
     // hält die passwort eingabe
     @State private var password = ""
+    
     // hält die name eingabe
     @State private var name = ""
+    
     // hält das geburtsdatum
     @State private var birthDate = Date()
+    
     // hält die auswahl für geschlecht
     @State private var gender = "not specified"
+    
     // hält die auswahl für beruf
     @State private var job = "student"
 
@@ -98,6 +105,7 @@ struct RegisterView: View {
             
             // führt die registrierung über firebaseauth aus
             Button("Registrieren") {
+                
                 // startet registrierung mit den eingabewerten
                 userViewModel.registerWithEmail(
                     email: email,
@@ -120,6 +128,7 @@ struct RegisterView: View {
 
             // button für rückweg zur login view
             Button("Zurück zum Login") {
+                
                 // springt zurück zur vorherigen login view
                 dismiss()
             }

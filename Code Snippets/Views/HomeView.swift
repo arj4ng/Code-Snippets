@@ -38,16 +38,19 @@ struct HomeView: View {
     
     var body: some View {
         VStack(spacing: 16) {
+            
             // inhalt nach erfolgreicher anmeldung
             Text("Willkommen in der App")
                 .font(.title2)
 
             Button("Logout") {
+                
                 // meldet den user ab und zeigt danach den login screen
                 userViewModel.signOut()
             }
             .buttonStyle(.borderedProminent)
         }
+        
         // setzt abstand zum rand für die komplette home ui
         .padding()
     }

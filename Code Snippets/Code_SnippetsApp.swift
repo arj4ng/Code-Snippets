@@ -42,8 +42,10 @@ struct Code_SnippetsApp: App {
     init() {
         // reduziert firebase log ausgaben in der konsole
         FirebaseConfiguration.shared.setLoggerLevel(.min)
+        
         // initialisiert firebase beim app start
         FirebaseApp.configure()
+        
         // aktiviert automatische crashlytics sammlung
         Crashlytics.crashlytics().setCrashlyticsCollectionEnabled(true)
     }
@@ -55,6 +57,7 @@ struct Code_SnippetsApp: App {
     var body: some Scene {
         WindowGroup {
             Group {
+                
                 // zeigt je nach login status die passende start view
                 if userViewModel.isLoggedIn {
                     HomeView(userViewModel: userViewModel)
@@ -63,6 +66,7 @@ struct Code_SnippetsApp: App {
                 }
             }
             .onAppear {
+                
                 // prüft session erst nach firebase initialisierung im app start
                 userViewModel.checkForExistingUser()
             }
