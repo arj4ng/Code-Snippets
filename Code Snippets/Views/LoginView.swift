@@ -93,7 +93,6 @@ struct LoginView: View {
                 NavigationLink("Noch kein Konto Registrieren", destination: RegisterView(userViewModel: userViewModel))
                     .font(.footnote)
             }
-            // setzt abstand zum rand für die komplette login ui
             .padding()
         }
     }
