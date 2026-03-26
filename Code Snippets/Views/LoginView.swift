@@ -22,69 +22,66 @@ import SwiftUI
 struct LoginView: View {
     
     // MARK: ╔═══[ TASK 2.2 | #470 – Anonymen Login integrieren ]════╗
-    // MARK: ║ UserViewModel für temporären anonymen Login verwenden ║
+    // MARK: ║ UserViewModel für temporären anonymen login verwenden ║
     // MARK: ╚═══════════════════════════════════════════════════════╝
     
-    // Nutzt den globalen Auth State aus der App
+    // nutzt den globalen auth state aus der app
     @ObservedObject var userViewModel: UserViewModel
 
     // MARK: ╔═══[ TASK 2.4 | #472 – Login und RegisterView ]═══╗
-    // MARK: ║   Eingaben für Login UI als lokaler View State   ║
+    // MARK: ║   Eingaben für login ui als lokaler view state   ║
     // MARK: ╚══════════════════════════════════════════════════╝
 
-    // Hält die Email Eingabe
+    // hält die email eingabe
     @State private var email = ""
-    // Hält die Passwort Eingabe
+    // hält die passwort eingabe
     @State private var password = ""
 
     // MARK: ╔═══[ TASK 2.4 | #472 – Login und RegisterView ]═════════════════╗
-    // MARK: ║ Login UI mit Platzhalter Buttons und Wechsel zur Registrierung ║
+    // MARK: ║ Login ui mit platzhalter buttons und wechsel zur registrierung ║
     // MARK: ╚════════════════════════════════════════════════════════════════╝
 
     var body: some View {
-        // Baut die Login Navigation Struktur auf
         NavigationStack {
-            // Gruppiert alle Login Eingaben und Buttons
             VStack(spacing: 16) {
-                // Zeigt den Titel der Login Seite
                 Text("Login")
                     .font(.largeTitle)
                     .bold()
 
-                // Eingabe Feld für die Email Adresse
+                // eingabe feld für die email adresse
                 TextField("E Mail", text: $email)
                     .textInputAutocapitalization(.never)
                     .keyboardType(.emailAddress)
                     .autocorrectionDisabled()
                     .textFieldStyle(.roundedBorder)
 
-                // Sichere Eingabe für das Passwort
+                // sichere eingabe für das passwort
                 SecureField("Passwort", text: $password)
                     .textFieldStyle(.roundedBorder)
 
-                // Platzhalter Button für späteren normalen Login
+                // platzhalter button für späteren normalen login
                 Button("Einloggen") {
-                    // Führt den E Mail Passwort Login aus
+                    // führt den e mail passwort login aus
                     userViewModel.signInWithEmail(email: email, password: password)
                 }
                 .buttonStyle(.borderedProminent)
                 
                 // MARK: ╔═══[ TASK 2.2 | #470 – Anonymen Login integrieren ]══════╗
-                // MARK: ║ Temporären anonymen Login Button in Login View anzeigen ║
+                // MARK: ║ temporären anonymen login button in login view anzeigen ║
                 // MARK: ╚═════════════════════════════════════════════════════════╝
                 
-                // Temporärer Button für anonymen App Einstieg
+                // temporärer button für anonymen app einstieg
                 Button("Anonym anmelden (temporär)") {
-                    // Führt den anonymen Firebase Login aus
+                    // führt den anonymen firebase login aus
                     userViewModel.signInAnonymously()
                 }
                 .buttonStyle(.bordered)
 
                 // MARK: ╔═══[ TASK 2.5 | #473 – Login mit E Mail und Passwort ]═══════╗
-                // MARK: ║ Auth Fehler aus dem ViewModel direkt in der Login UI zeigen ║
+                // MARK: ║ auth fehler aus dem viewmodel direkt in der login ui zeigen ║
                 // MARK: ╚═════════════════════════════════════════════════════════════╝
                 
-                // Zeigt eine Fehlermeldung wenn der Login fehlschlägt
+                // zeigt eine fehlermeldung wenn der login fehlschlägt
                 if let errorMessage = userViewModel.authErrorMessage {
                     Text(errorMessage)
                         .font(.footnote)
@@ -92,11 +89,11 @@ struct LoginView: View {
                         .multilineTextAlignment(.center)
                 }
 
-                // Wechselt zur Registrierungs Ansicht
+                // wechselt zur registrierungs ansicht
                 NavigationLink("Noch kein Konto Registrieren", destination: RegisterView(userViewModel: userViewModel))
                     .font(.footnote)
             }
-            // Setzt Abstand zum Rand für die komplette Login UI
+            // setzt abstand zum rand für die komplette login ui
             .padding()
         }
     }

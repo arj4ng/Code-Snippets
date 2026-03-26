@@ -10,6 +10,7 @@
 		96468D192F72A84600B3F7D9 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 96468D182F72A84600B3F7D9 /* FirebaseAuth */; };
 		96468D1D2F72A84600B3F7D9 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 96468D1C2F72A84600B3F7D9 /* FirebaseCore */; };
 		96468D1F2F72A84600B3F7D9 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = 96468D1E2F72A84600B3F7D9 /* FirebaseCrashlytics */; };
+		96A8D8092F74136100FA6878 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 96A8D8082F74136100FA6878 /* FirebaseFirestore */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -26,6 +27,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				96468D192F72A84600B3F7D9 /* FirebaseAuth in Frameworks */,
+				96A8D8092F74136100FA6878 /* FirebaseFirestore in Frameworks */,
 				96468D1D2F72A84600B3F7D9 /* FirebaseCore in Frameworks */,
 				96468D1F2F72A84600B3F7D9 /* FirebaseCrashlytics in Frameworks */,
 			);
@@ -34,10 +36,18 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		96A8D8072F74136100FA6878 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		CE75F27E2C8B152C001AD0A3 = {
 			isa = PBXGroup;
 			children = (
 				12A929552D96AD96000BB331 /* Code Snippets */,
+				96A8D8072F74136100FA6878 /* Frameworks */,
 				CE75F2882C8B152C001AD0A3 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -366,6 +376,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 96468D092F72A84600B3F7D9 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseCrashlytics;
+		};
+		96A8D8082F74136100FA6878 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 96468D092F72A84600B3F7D9 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

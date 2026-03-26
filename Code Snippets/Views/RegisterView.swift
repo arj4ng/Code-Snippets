@@ -20,55 +20,53 @@ import SwiftUI
 // MARK: ╚════════════════════════╝
 
 struct RegisterView: View {
-    // Ermöglicht das Zurückgehen zur Login View
+    // ermöglicht das zurückgehen zur login view
     @Environment(\.dismiss) private var dismiss
-    // Nutzt den globalen Auth State aus der App
+    // nutzt den globalen auth state aus der app
     @ObservedObject var userViewModel: UserViewModel
 
     // MARK: ╔═══[ TASK 2.4 | #472 – Login und RegisterView ]════╗
-    // MARK: ║  Eingaben für Register UI als lokaler View State  ║
+    // MARK: ║  Eingaben für register ui als lokaler view state  ║
     // MARK: ╚═══════════════════════════════════════════════════╝
 
-    // Hält die Email Eingabe
+    // hält die email eingabe
     @State private var email = ""
-    // Hält die Passwort Eingabe
+    // hält die passwort eingabe
     @State private var password = ""
 
     // MARK: ╔═══[ TASK 2.4 | #472 – Login und RegisterView ]════════════╗
-    // MARK: ║ Register UI mit Platzhalter Buttons und Wechsel zum Login ║
+    // MARK: ║ register ui mit platzhalter buttons und wechsel zum login ║
     // MARK: ╚═══════════════════════════════════════════════════════════╝
 
     var body: some View {
-        // Gruppiert alle Register Eingaben und Buttons
         VStack(spacing: 16) {
-            // Zeigt den Titel der Register Seite
             Text("Registrieren")
                 .font(.largeTitle)
                 .bold()
 
-            // Eingabe Feld für die Email Adresse
+            // eingabe feld für die email adresse
             TextField("E Mail", text: $email)
                 .textInputAutocapitalization(.never)
                 .keyboardType(.emailAddress)
                 .autocorrectionDisabled()
                 .textFieldStyle(.roundedBorder)
 
-            // Sichere Eingabe für das Passwort
+            // sichere eingabe für das passwort
             SecureField("Passwort", text: $password)
                 .textFieldStyle(.roundedBorder)
 
             // MARK: ╔═══[ TASK 2.5 | #473 – Login mit E Mail und Passwort ]═════╗
-            // MARK: ║ Registrierung mit E Mail und Passwort aus der Register UI ║
+            // MARK: ║ registrierung mit e mail und passwort aus der register ui ║
             // MARK: ╚═══════════════════════════════════════════════════════════╝
             
-            // Führt die Registrierung über FirebaseAuth aus
+            // führt die registrierung über firebaseauth aus
             Button("Registrieren") {
-                // Startet Registrierung mit den Eingabewerten
+                // startet registrierung mit den eingabewerten
                 userViewModel.registerWithEmail(email: email, password: password)
             }
             .buttonStyle(.borderedProminent)
             
-            // Zeigt eine Fehlermeldung wenn die Registrierung fehlschlägt
+            // zeigt eine fehlermeldung wenn die registrierung fehlschlägt
             if let errorMessage = userViewModel.authErrorMessage {
                 Text(errorMessage)
                     .font(.footnote)
@@ -76,14 +74,13 @@ struct RegisterView: View {
                     .multilineTextAlignment(.center)
             }
 
-            // Button für Rückweg zur Login View
+            // button für rückweg zur login view
             Button("Zurück zum Login") {
-                // Springt zurück zur vorherigen Login View
+                // springt zurück zur vorherigen login view
                 dismiss()
             }
             .font(.footnote)
         }
-        // Setzt Abstand zum Rand für die komplette Register UI
         .padding()
     }
 }

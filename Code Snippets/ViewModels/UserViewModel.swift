@@ -17,14 +17,14 @@ import Foundation
 import FirebaseCore
 import FirebaseAuth
 
-// MARK: ╔══ [ Code Snippets ] ═════════╗
-// MARK: ║ UserViewModel.swift          ║
-// MARK: ╚══════════════════════════════╝
+// MARK: ╔══ [ Code Snippets ] ═══╗
+// MARK: ║  UserViewModel.swift   ║
+// MARK: ╚════════════════════════╝
 
 final class UserViewModel: ObservableObject {
-    // Hält den aktuell angemeldeten Firebase User
+    // hält den aktuell angemeldeten firebase user
     @Published var user: FirebaseAuth.User?
-    // Hält die letzte Auth Fehlermeldung für die UI
+    // hält die letzte auth fehlermeldung für die ui
     @Published var authErrorMessage: String?
 
     // MARK: ╔═══[ TASK 2.3 | #471 – App Start konfigurieren ]═══╗
@@ -32,12 +32,12 @@ final class UserViewModel: ObservableObject {
     // MARK: ╚═══════════════════════════════════════════════════╝
     
     init() {
-        // Startet ohne direkten Firebase Auth Zugriff
+        // startet ohne direkten firebase auth zugriff
         user = nil
     }
 
     var isLoggedIn: Bool {
-        // True, sobald ein User Objekt vorhanden ist
+        // true, sobald ein user objekt vorhanden ist
         user != nil
     }
 
@@ -46,11 +46,11 @@ final class UserViewModel: ObservableObject {
     // MARK: ╚═══════════════════════════════════════════════════╝
     
     func checkForExistingUser() {
-        // Stoppt, falls Firebase noch nicht initialisiert wurde
+        // stoppt, falls firebase noch nicht initialisiert wurde
         guard FirebaseApp.app() != nil else { return }
-        // Stoppt sofort, wenn keine Firebase Session vorhanden ist
+        // stoppt sofort, wenn keine firebase session vorhanden ist
         guard let currentUser = Auth.auth().currentUser else { return }
-        // Übernimmt den bereits angemeldeten User in den State
+        // übernimmt den bereits angemeldeten user in den state
         user = currentUser
     }
 
@@ -59,21 +59,21 @@ final class UserViewModel: ObservableObject {
     // MARK: ╚══════════════════════════════════════════════════════╝
     
     func signInAnonymously() {
-        // Startet den anonymen Firebase Login
+        // startet den anonymen firebase login
         Auth.auth().signInAnonymously { [weak self] authResult, error in
             if let error {
-                // Fehlerausgabe für Debugging im Terminal
+                // fehlerausgabe für debugging im terminal
                 print(error.localizedDescription)
-                // Speichert die Fehlermeldung für die UI
+                // speichert die fehlermeldung für die ui
                 self?.authErrorMessage = error.localizedDescription
                 return
             }
 
-            // Speichert den eingeloggenen User im ViewModel
+            // speichert den eingeloggenen user im viewmodel
             self?.user = authResult?.user
-            // Löscht alte Fehlermeldungen nach erfolgreichem Login
+            // löscht alte fehlermeldungen nach erfolgreichem login
             self?.authErrorMessage = nil
-            // Bestätigung mit UID in der Konsole
+            // bestätigung mit uid in der konsole
             print("Anonymous login successful: \(self?.user?.uid ?? "unknown")")
         }
     }
@@ -83,17 +83,17 @@ final class UserViewModel: ObservableObject {
     // MARK: ╚═══════════════════════════════════════════════════════════╝
     
     func signInWithEmail(email: String, password: String) {
-        // Startet den E Mail Passwort Login
+        // startet den e mail passwort login
         Auth.auth().signIn(withEmail: email, password: password) { [weak self] authResult, error in
             if let error {
-                // Speichert den Auth Fehler für die UI
+                // speichert den auth fehler für die ui
                 self?.authErrorMessage = error.localizedDescription
                 return
             }
             
-            // Speichert den eingeloggenen User im ViewModel
+            // speichert den eingeloggenen user im viewmodel
             self?.user = authResult?.user
-            // Löscht alte Fehlermeldungen nach erfolgreichem Login
+            // löscht alte fehlermeldungen nach erfolgreichem login
             self?.authErrorMessage = nil
         }
     }
@@ -103,33 +103,33 @@ final class UserViewModel: ObservableObject {
     // MARK: ╚═══════════════════════════════════════════════════════════════════╝
     
     func registerWithEmail(email: String, password: String) {
-        // Startet die Registrierung mit E Mail Passwort
+        // startet die registrierung mit e mail passwort
         Auth.auth().createUser(withEmail: email, password: password) { [weak self] authResult, error in
             if let error {
-                // Speichert den Auth Fehler für die UI
+                // speichert den auth fehler für die ui
                 self?.authErrorMessage = error.localizedDescription
                 return
             }
             
-            // Speichert den neu registrierten User im ViewModel
+            // speichert den neu registrierten user im viewmodel
             self?.user = authResult?.user
-            // Löscht alte Fehlermeldungen nach erfolgreicher Registrierung
+            // löscht alte fehlermeldungen nach erfolgreicher registrierung
             self?.authErrorMessage = nil
         }
     }
 
     // MARK: ╔═══[ TASK 2.4 | #472 – Logout integrieren ]════════╗
-    // MARK: ║ User abmelden und lokalen Auth State zurücksetzen ║
+    // MARK: ║ User abmelden und lokalen auth state zurücksetzen ║
     // MARK: ╚═══════════════════════════════════════════════════╝
     
     func signOut() {
         do {
-            // Meldet den aktuell angemeldeten User bei Firebase ab
+            // meldet den aktuell angemeldeten user bei firebase ab
             try Auth.auth().signOut()
-            // Setzt den lokalen User State zurück
+            // setzt den lokalen user state zurück
             user = nil
         } catch {
-            // Gibt Fehler beim Logout in der Konsole aus
+            // gibt fehler beim logout in der konsole aus
             print(error.localizedDescription)
         }
     }

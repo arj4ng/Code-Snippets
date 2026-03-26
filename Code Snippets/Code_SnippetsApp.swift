@@ -28,7 +28,7 @@ struct Code_SnippetsApp: App {
     // MARK: ║ UserViewModel direkt beim App Start initialisieren ║
     // MARK: ╚════════════════════════════════════════════════════╝
     
-    // Hält den globalen Auth Status für den App Start
+    // hält den globalen auth status für den app start
     @StateObject private var userViewModel = UserViewModel()
 
     // MARK: ╔═══[ TASK 1.4 | #463 – Firebase Initialisierung ]═════════════╗
@@ -40,11 +40,11 @@ struct Code_SnippetsApp: App {
     // MARK: ╚═══════════════════════════════════════════════════╝
     
     init() {
-        // Reduziert Firebase Log Ausgaben in der Konsole
+        // reduziert firebase log ausgaben in der konsole
         FirebaseConfiguration.shared.setLoggerLevel(.min)
-        // Initialisiert Firebase beim App Start
+        // initialisiert firebase beim app start
         FirebaseApp.configure()
-        // Aktiviert automatische Crashlytics Sammlung
+        // aktiviert automatische crashlytics sammlung
         Crashlytics.crashlytics().setCrashlyticsCollectionEnabled(true)
     }
 
@@ -55,7 +55,7 @@ struct Code_SnippetsApp: App {
     var body: some Scene {
         WindowGroup {
             Group {
-                // Zeigt je nach Login Status die passende Start View
+                // zeigt je nach login status die passende start view
                 if userViewModel.isLoggedIn {
                     HomeView(userViewModel: userViewModel)
                 } else {
@@ -63,7 +63,7 @@ struct Code_SnippetsApp: App {
                 }
             }
             .onAppear {
-                // Prüft Session erst nach Firebase Initialisierung im App Start
+                // prüft session erst nach firebase initialisierung im app start
                 userViewModel.checkForExistingUser()
             }
         }
