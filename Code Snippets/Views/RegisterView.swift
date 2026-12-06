@@ -128,7 +128,6 @@ struct RegisterView: View {
 
             // button für rückweg zur login view
             Button("Zurück zum Login") {
-                
                 // springt zurück zur vorherigen login view
                 dismiss()
             }

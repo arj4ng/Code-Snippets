@@ -60,7 +60,6 @@ struct LoginView: View {
                 SecureField("Passwort", text: $password)
                     .textFieldStyle(.roundedBorder)
 
-                // platzhalter button für späteren normalen login
                 Button("Einloggen") {
                     // führt den e mail passwort login aus
                     userViewModel.signInWithEmail(email: email, password: password)
@@ -72,7 +71,7 @@ struct LoginView: View {
                 // MARK: ╚═════════════════════════════════════════════════════════╝
                 
                 // temporärer button für anonymen app einstieg
-                Button("Anonym anmelden (temporär)") {
+                Button("Anonym anmelden") {
                     
                     // führt den anonymen firebase login aus
                     userViewModel.signInAnonymously()
@@ -92,7 +91,7 @@ struct LoginView: View {
                 }
 
                 // wechselt zur registrierungs ansicht
-                NavigationLink("Noch kein Konto Registrieren", destination: RegisterView(userViewModel: userViewModel))
+                NavigationLink("Noch kein Konto? Registrieren", destination: RegisterView(userViewModel: userViewModel))
                     .font(.footnote)
             }
             .padding()

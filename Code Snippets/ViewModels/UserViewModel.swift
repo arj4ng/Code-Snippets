@@ -200,6 +200,7 @@ final class UserViewModel: ObservableObject {
     // MARK: ╚═══════════════════════════════════════════════════════════════════╝
     
     func registerWithEmail(email: String, password: String, name: String, birthDate: Date, gender: String, job: String) {
+        
         // startet die registrierung mit e mail passwort
         Auth.auth().createUser(withEmail: email, password: password) { [weak self] authResult, error in
             if let error {
